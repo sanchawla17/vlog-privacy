@@ -1,13 +1,12 @@
-// <project-root>/app/build.gradle.kts
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
 }
 
-// ↓ your existing android { } and dependencies { } blocks go here
 android {
     namespace = "com.sanyam.vlogprivacy"
     compileSdk = 34
+
     defaultConfig {
         applicationId = "com.sanyam.vlogprivacy"
         minSdk = 24
@@ -15,13 +14,31 @@ android {
         versionCode = 1
         versionName = "1.0"
     }
-    buildFeatures { viewBinding = true }
+
+    buildFeatures {
+        viewBinding = true
+    }
+
+    // (Optional) Java/Kotlin options
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = "17"
+    }
 }
 
 dependencies {
+    // CameraX
     val camerax_version = "1.3.3"
     implementation("androidx.camera:camera-core:$camerax_version")
     implementation("androidx.camera:camera-camera2:$camerax_version")
     implementation("androidx.camera:camera-lifecycle:$camerax_version")
     implementation("androidx.camera:camera-view:$camerax_version")
+
+    // Typical Android deps
+    implementation("androidx.core:core-ktx:1.13.1")
+    implementation("androidx.appcompat:appcompat:1.7.0")
+    implementation("com.google.android.material:material:1.12.0")
 }

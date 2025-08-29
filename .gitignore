@@ -8,3 +8,17 @@ local.properties
 /.idea/
 *.iml
 .DS_Store
+
+# Android artifacts
+*.apk
+*.aab
+
+# Keystores / signing
+*.jks
+*.keystore
+keystore.properties
+
+# Firebase & secrets (keep these out of public repos)
+app/**/google-services.json
+secrets.properties
+secret-*.properties
